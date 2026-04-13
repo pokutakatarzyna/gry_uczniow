@@ -1,0 +1,42 @@
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Memory — Gra w pary</title>
+<link rel="stylesheet" href="memory.css">
+</head>
+<body>
+<div class="wrapper">
+<header>
+<h1>Memory — znajdź wszystkie pary</h1>
+<div class="controls">
+<div class="stat">Ruchy: <span id="ruchy">0</span></div>
+<div class="stat">Czas: <span id="licznikCzasu">00:00</span></div>
+<button id="przyciskRestart" class="btn">Restart</button>
+</div>
+</header>
+
+
+<main>
+<div id="plansza" class="board" aria-live="polite"></div>
+<footer>
+Kliknij kartę, aby ją odkryć. Dopasuj wszystkie pary, aby wygrać.
+</footer>
+</main>
+</div>
+
+
+<div id="nakladka" class="overlay" role="dialog" aria-modal="true">
+<div class="modal">
+<h2>Gratulacje!</h2>
+<p>Ukończyłeś grę w <span id="koncoweRuchy"></span> ruchach w czasie <span id="koncowyCzas"></span>.</p>
+<div style="display:flex;gap:8px;justify-content:flex-end">
+<button id="zagrajPonownie" class="btn">Zagraj ponownie</button>
+</div>
+</div>
+</div>
+
+
+<script src="memory.js"></script>
+</body>
+</html>

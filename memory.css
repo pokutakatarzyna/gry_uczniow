@@ -1,0 +1,173 @@
+:root{
+--bg:#526799;
+--card:#ffffff;
+--accent:#06b6d4;
+--muted:#94a3b8;
+}
+*{
+    box-sizing:border-box
+}
+
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(180deg,#a367af 0%,var(--bg) 100%);
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+    color:var(--card);
+    
+
+}
+
+
+.wrapper{
+    width:960px;
+    max-width:96%;
+    padding:24px;
+}
+
+
+header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+}
+
+header h1{
+    font-size:20px;
+    margin:0;
+}
+
+
+.controls{
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+
+
+.stat{
+    background:rgba(255,255,255,0.03);
+    padding:8px 12px;
+    border-radius:8px;
+    font-size:14px;
+    color:var(--muted);
+}
+
+
+button.btn{
+    background:var(--accent);
+    border:none;
+    color:#03303a;
+    padding:8px 12px;
+    border-radius:8px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+
+.board{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:12px;
+    background:transparent;
+
+}
+
+
+.card{
+    position:relative;
+    width:100%;
+    padding-top:100%;
+    cursor:pointer;
+    perspective:1000px;
+}
+
+
+.inner{
+    position:absolute;
+    inset:0;
+    border-radius:10px;
+    transform-style:preserve-3d;
+    transition:transform 400ms cubic-bezier(.2,.8,.2,1);
+}
+
+.card.locked .inner{
+    cursor:default;
+}
+
+.card.flipped .inner{
+    transform:rotateY(180deg);
+}
+
+.face{
+    position:absolute;
+    inset:0;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    backface-visibility:hidden;
+    overflow:hidden;
+}
+
+.front{
+    background:linear-gradient(135deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02));
+    border:2px solid rgba(255,255,255,0.03);
+}
+
+.back{
+    background:#ffffff;
+    transform:rotateY(180deg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.back img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;background:rgba(2,6,23,0.6);
+}
+
+.overlay.show{
+    display:flex;
+}
+
+.modal{
+    background:#021028;
+    padding:22px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.04);
+    min-width:280px;
+    color:var(--card);
+
+}
+
+
+.modal h2{
+    margin:0 0 8px;
+}
+
+.modal p{
+    margin:0 0 16px;
+    color:var(--muted);
+}
+
+footer{
+    margin-top:14px;
+    color:var(--muted);
+    font-size:13px;
+}
